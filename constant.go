@@ -1,6 +1,6 @@
 package youdao
 
 const (
-	apiURLQuery   = "http://dict.youdao.com/jsonapi"
-	apiURLSuggest = "http://dict.youdao.com/suggest"
+	apiURLQuery   = "https://dict.youdao.com/jsonapi"
+	apiURLSuggest = "https://dict.youdao.com/suggest"
 )

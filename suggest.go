@@ -1,16 +1,16 @@
 package youdao
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"github.com/bytedance/gg/gconv"
 	"github.com/footgod368/translator-sdk/utils"
 	"io"
-	"net/http"
 )
 
 func Suggest(prefix string, num int32) ([]string, error) {
-	response, err := http.Get(utils.AppendURLParams(apiURLSuggest,
+	response, err := get(context.Background(), utils.AppendURLParams(apiURLSuggest,
 		map[string]string{
 			"q":       prefix,
 			"le":      "eng",

@@ -5,13 +5,12 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"net/http"
 
 	"github.com/footgod368/translator-sdk/utils"
 )
 
 func Query(ctx context.Context, text string) (*TranslateResponse, error) {
-	response, err := http.Get(utils.AppendURLParams(apiURLQuery, map[string]string{"q": text}))
+	response, err := get(ctx, utils.AppendURLParams(apiURLQuery, map[string]string{"q": text}))
 	if err != nil {
 		return nil, err
 	}
